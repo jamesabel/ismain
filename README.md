@@ -11,17 +11,23 @@
 
 # Usage
 
-```
+```python
 from ismain import is_main
 
-#
-# Same as:
-# 
-#     if "__name__" == __main__:
-# 
-# ... but more readable.
-#
+# Equivalent to if __name__ == "__main__":
 if is_main():
+    print("Hello from main.")
+```
+
+You can also use `@is_main` on a function that takes no required arguments.
+When you run the script, the function runs as soon as it is defined.
+Importing the module leaves the function available without calling it.
+
+```python
+from ismain import is_main
+
+@is_main
+def greet():
     print("Hello from main.")
 ```
 
